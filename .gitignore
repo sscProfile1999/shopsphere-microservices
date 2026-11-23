@@ -1,0 +1,17 @@
+# Maven build output
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets - never push
+.env
+k8s-secrets.env
+
+# Logs
+*.log
