@@ -4,15 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
-
-    <!-- Parent is OUR root pom (which inherits from Spring Boot) -->
     <parent>
         <groupId>com.shopsphere</groupId>
         <artifactId>shopsphere-parent</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <!-- groupId and version are inherited from the parent -->
+
     <artifactId>common-lib</artifactId>
     <packaging>jar</packaging>
 
@@ -20,41 +18,29 @@
     <description>Shared code for all ShopSphere services</description>
 
     <dependencies>
-
-        <!-- REST / Spring MVC: filters, exception handler, ResponseEntity -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
-
-        <!-- Bean validation: @NotNull, @Valid, ConstraintViolationException -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-
-        <!-- JPA: BaseEntity, auditing. Optional = services add it themselves -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
             <optional>true</optional>
         </dependency>
-
-        <!-- Spring Security: 401/403 handler. Optional = services add it themselves -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
             <optional>true</optional>
         </dependency>
-
-        <!-- Lombok: only needed while compiling -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
-
-        <!-- Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
