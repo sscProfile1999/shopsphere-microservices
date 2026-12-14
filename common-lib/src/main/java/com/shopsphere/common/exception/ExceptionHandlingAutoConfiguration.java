@@ -1,6 +1,6 @@
 package com.shopsphere.common.exception;
 
-import com.shopsphere.common.handler.GlobalExceptionHandler;
+
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;

@@ -1,4 +1,4 @@
 @NullMarked
-package com.shopsphere.common.handler;
+package com.shopsphere.common.audit;
 
 import org.jspecify.annotations.NullMarked;

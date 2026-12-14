@@ -1,6 +1,5 @@
-package com.shopsphere.common.handler;
+package com.shopsphere.common.exception;
 
-import com.shopsphere.common.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
@@ -14,41 +13,34 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-import java.net.URI;
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
+import static com.shopsphere.common.exception.ProblemDetailFactory.buildProblemDetail;
+
 @Slf4j
 @RestControllerAdvice
-public class GlobalExceptionHandler{
-
-    private ProblemDetail buildProblemDetail(HttpStatus status, String errorCode, String detail,
-                                             HttpServletRequest request) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
-        problem.setInstance(URI.create(request.getRequestURI()));
-        problem.setProperty("errorCode", errorCode);
-        problem.setProperty("timestamp", Instant.now());
-        return problem;
-    }
+public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ProblemDetail> handleResourceNotFoundException(ResourceNotFoundException ex, HttpServletRequest request) {
-
+    public ResponseEntity<ProblemDetail> handleResourceNotFoundException(ResourceNotFoundException ex,
+                                                                         HttpServletRequest request) {
         log.warn("Resource not found on {} {}: {}",
-            request.getMethod(),request.getRequestURI(), ex.getMessage());
+            request.getMethod(), request.getRequestURI(), ex.getMessage());
 
-        ProblemDetail problem = buildProblemDetail(HttpStatus.NOT_FOUND, ex.getMessage(), ex.getMessage(), request);
+        ProblemDetail problem = buildProblemDetail(HttpStatus.NOT_FOUND, ex.getErrorCode(),
+            ex.getMessage(), request);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problem);
     }
 
     @ExceptionHandler(BusinessRuleViolationException.class)
-    public ResponseEntity<ProblemDetail> handleBusinessRuleViolationException(BusinessRuleViolationException ex, HttpServletRequest request) {
-
+    public ResponseEntity<ProblemDetail> handleBusinessRuleViolationException(BusinessRuleViolationException ex,
+                                                                              HttpServletRequest request) {
         log.warn("Business rule violated on {} {}: {}",
-            request.getMethod(),request.getRequestURI(), ex.getMessage());
+            request.getMethod(), request.getRequestURI(), ex.getMessage());
 
-        ProblemDetail problem = buildProblemDetail(HttpStatus.BAD_REQUEST, ex.getMessage(), ex.getMessage(), request);
+        ProblemDetail problem = buildProblemDetail(HttpStatus.BAD_REQUEST, ex.getErrorCode(),
+            ex.getMessage(), request);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problem);
     }
 
@@ -138,7 +130,6 @@ public class GlobalExceptionHandler{
             "Parameter '" + ex.getName() + "' has an invalid value", request);
         return ResponseEntity.badRequest().body(problem);
     }
-
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> handleUnexpectedException(Exception ex, HttpServletRequest request) {
