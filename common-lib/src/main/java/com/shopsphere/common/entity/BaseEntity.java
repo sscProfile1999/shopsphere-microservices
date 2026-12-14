@@ -1,6 +1,5 @@
 package com.shopsphere.common.entity;
 
-import org.jspecify.annotations.Nullable;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
@@ -11,7 +10,7 @@ import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Getter
 @MappedSuperclass
@@ -19,19 +18,18 @@ import java.time.Instant;
 public abstract class BaseEntity {
 
     @CreatedDate
-    @Column(name="created_at",nullable=false,updatable=false)
-    private  @Nullable Instant createdAt;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
     @LastModifiedDate
-    @Column(name="updated_at",nullable=false)
-    private  @Nullable Instant updatedAt;
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
 
     @CreatedBy
     @Column(name = "created_by", length = 100, updatable = false)
-    private @Nullable String createdBy;
+    private String createdBy;
 
     @LastModifiedBy
     @Column(name = "updated_by", length = 100)
-    private @Nullable String updatedBy;
-
+    private String updatedBy;
 }

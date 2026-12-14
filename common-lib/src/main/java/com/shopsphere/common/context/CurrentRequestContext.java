@@ -2,14 +2,15 @@ package com.shopsphere.common.context;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.jspecify.annotations.Nullable;
+
 import java.util.UUID;
 
+// NOTE: Who is calling, for ONE HTTP request (request-scoped bean, like Razorpay's MerchantContext).
+//       Filled by CurrentRequestContextFilter from the gateway's headers; everything else only reads it.
 @Getter
 @Setter
 public class CurrentRequestContext {
 
-    private @Nullable UUID userId;
-    private @Nullable String userRole;
-    private @Nullable String requestId;
+    private UUID userId;
+    private String userRole;
 }
