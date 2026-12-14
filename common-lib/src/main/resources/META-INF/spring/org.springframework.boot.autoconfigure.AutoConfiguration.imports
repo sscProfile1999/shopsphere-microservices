@@ -1,3 +1,4 @@
 com.shopsphere.common.exception.ExceptionHandlingAutoConfiguration
 com.shopsphere.common.context.RequestContextAutoConfiguration
 com.shopsphere.common.audit.JpaAuditingAutoConfiguration
+com.shopsphere.common.aop.LoggingAspectsAutoConfiguration
