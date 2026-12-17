@@ -16,6 +16,7 @@
     <description>Spring Boot microservices e-commerce backend</description>
     <modules>
         <module>common-lib</module>
+        <module>discovery-service</module>
     </modules>
 
     <properties>
