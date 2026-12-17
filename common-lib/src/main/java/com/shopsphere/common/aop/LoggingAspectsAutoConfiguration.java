@@ -10,4 +10,9 @@ public class LoggingAspectsAutoConfiguration {
     public ExecutionTimeLoggingAspect executionTimeLoggingAspect() {
         return new ExecutionTimeLoggingAspect();
     }
+
+    @Bean
+    public ServiceMethodLoggingAspect serviceMethodLoggingAspect() {
+        return new ServiceMethodLoggingAspect();
+    }
 }
