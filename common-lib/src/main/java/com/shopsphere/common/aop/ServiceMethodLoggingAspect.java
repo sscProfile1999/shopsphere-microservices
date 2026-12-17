@@ -4,6 +4,17 @@ import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.annotation.*;
 import org.aspectj.lang.JoinPoint;
 
+// NOTE: How Spring runs this aspect (course 10.4)
+//       - Spring does not change our class. At startup it wraps each matching bean in a PROXY.
+//         Other beans call the proxy -> proxy runs the advice -> proxy calls the real method.
+//       - JDK dynamic proxy: built from the bean's INTERFACE (e.g. UserService).
+//       - CGLIB proxy: built as a SUBCLASS of the bean's class (e.g. UserServiceImpl).
+//         Spring Boot uses CGLIB by default (spring.aop.proxy-target-class=true),
+//         so final classes and final/private methods can NOT be advised.
+//       - Self-invocation trap: if a method calls another method of the SAME class (this.other()),
+//         the call skips the proxy, so this aspect does NOT run for the inner call.
+//         Same reason @Transactional, @Cacheable, @Async, @PreAuthorize don't work on self-calls.
+//         Fix: move the inner method into another bean and call it through that bean.
 @Slf4j
 @Aspect
 public class ServiceMethodLoggingAspect {
@@ -13,7 +24,7 @@ public class ServiceMethodLoggingAspect {
 
     }
 
-    @Pointcut("execution(public * *(..)")
+    @Pointcut("execution(public * *(..))")
     public void publicMethods(){
 
     }
