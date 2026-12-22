@@ -1,19 +1,17 @@
 package com.shopsphere.common.exception;
 
-import java.util.Locale;
 import lombok.Getter;
 
+// NOTE: Thrown when something looked up by its id does not exist (e.g. product 42) -> 404 Not Found.
+//       The handler builds the errorCode from resourceName, e.g. "Product" -> "PRODUCT_NOT_FOUND".
 @Getter
-public class ResourceNotFoundException extends ShopSphereException {
+public class ResourceNotFoundException extends RuntimeException {
 
     private final String resourceName;
     private final Object identifier;
 
     public ResourceNotFoundException(String resourceName, Object identifier) {
-        super(
-            resourceName.toUpperCase(Locale.ROOT) + "_NOT_FOUND",
-            resourceName + " not found with id: " + identifier
-        );
+        super(resourceName + " not found: " + identifier);
         this.resourceName = resourceName;
         this.identifier = identifier;
     }

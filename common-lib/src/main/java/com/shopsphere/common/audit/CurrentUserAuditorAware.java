@@ -19,8 +19,9 @@ public class CurrentUserAuditorAware implements AuditorAware<String> {
     @Override
     public Optional<String> getCurrentAuditor() {
         try {
-            if (currentRequestContext.getUserId() != null) {
-                return Optional.of(currentRequestContext.getUserId().toString());
+            Long userId = currentRequestContext.getUserId();
+            if (userId != null) {
+                return Optional.of(userId.toString());
             }
         } catch (Exception ignored) {
             // no active HTTP request

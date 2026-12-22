@@ -1,4 +1,4 @@
-com.shopsphere.common.exception.ExceptionHandlingAutoConfiguration
-com.shopsphere.common.context.RequestContextAutoConfiguration
-com.shopsphere.common.audit.JpaAuditingAutoConfiguration
-com.shopsphere.common.aop.LoggingAspectsAutoConfiguration
+com.shopsphere.common.web.SharedWebFilterAutoConfiguration
+com.shopsphere.common.audit.SharedAuditAutoConfiguration
+com.shopsphere.common.exception.SharedExceptionAutoConfiguration
+com.shopsphere.common.aop.SharedLoggingAspectsAutoConfiguration

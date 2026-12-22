@@ -1,17 +1,9 @@
 package com.shopsphere.common.exception;
 
-import lombok.Getter;
+// NOTE: Thrown when a request with the same idempotency key is already being processed -> 409 Conflict.
+public class IdempotencyConflictException extends RuntimeException {
 
-@Getter
-public class IdempotencyConflictException extends ShopSphereException {
-
-    private final String idempotencyKey;
-
-    public IdempotencyConflictException(String idempotencyKey) {
-        super(
-            "IDEMPOTENCY_CONFLICT",
-            "A request with idempotency key " + idempotencyKey + " is already being processed"
-        );
-        this.idempotencyKey = idempotencyKey;
+    public IdempotencyConflictException(String message) {
+        super(message);
     }
 }

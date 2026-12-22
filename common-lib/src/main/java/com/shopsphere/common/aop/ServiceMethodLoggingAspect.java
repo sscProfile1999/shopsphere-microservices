@@ -1,9 +1,17 @@
 package com.shopsphere.common.aop;
 
 import lombok.extern.slf4j.Slf4j;
-import org.aspectj.lang.annotation.*;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.Pointcut;
 
+// NOTE: Logs calls to service-layer methods (course 10: within, execution, &&, ||,
+//       @Before, @AfterReturning, @AfterThrowing, @After).
+//
 // NOTE: How Spring runs this aspect (course 10.4)
 //       - Spring does not change our class. At startup it wraps each matching bean in a PROXY.
 //         Other beans call the proxy -> proxy runs the advice -> proxy calls the real method.
@@ -20,29 +28,27 @@ import org.aspectj.lang.JoinPoint;
 public class ServiceMethodLoggingAspect {
 
     @Pointcut("within(com.shopsphere..service..*)")
-    public void serviceLayerClasses(){
-
+    public void serviceLayerClasses() {
     }
 
     @Pointcut("execution(public * *(..))")
-    public void publicMethods(){
-
+    public void publicMethods() {
     }
 
     @Pointcut("serviceLayerClasses() && publicMethods()")
-    public void publicServiceMethods(){}
-
+    public void publicServiceMethods() {
+    }
 
     @Pointcut("execution(* com.shopsphere..service..*.create*(..))"
-        + " || execution(* com.shopsphere..service..*.update*(..))"
-        + " || execution(* com.shopsphere..service..*.delete*(..))")
+            + " || execution(* com.shopsphere..service..*.update*(..))"
+            + " || execution(* com.shopsphere..service..*.delete*(..))")
     public void dataChangingServiceMethods() {
     }
 
     @Before("publicServiceMethods()")
     public void logMethodCall(JoinPoint joinPoint) {
         log.debug("Calling {} with {} argument(s)",
-            joinPoint.getSignature().toShortString(), joinPoint.getArgs().length);
+                joinPoint.getSignature().toShortString(), joinPoint.getArgs().length);
     }
 
     @AfterReturning(pointcut = "dataChangingServiceMethods()", returning = "result")
@@ -54,12 +60,11 @@ public class ServiceMethodLoggingAspect {
     @AfterThrowing(pointcut = "publicServiceMethods()", throwing = "exception")
     public void logMethodFailure(JoinPoint joinPoint, Exception exception) {
         log.warn("{} failed: {} - {}", joinPoint.getSignature().toShortString(),
-            exception.getClass().getSimpleName(), exception.getMessage());
+                exception.getClass().getSimpleName(), exception.getMessage());
     }
 
     @After("publicServiceMethods()")
     public void logMethodExit(JoinPoint joinPoint) {
         log.debug("Finished {}", joinPoint.getSignature().toShortString());
     }
-
 }

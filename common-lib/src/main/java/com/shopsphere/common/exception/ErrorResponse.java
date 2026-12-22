@@ -5,14 +5,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.LocalDateTime;
 import java.util.List;
 
-// NOTE: The JSON body sent back for every error (same shape as Razorpay's ErrorResponse).
+// NOTE: The JSON body sent back for every error (Razorpay common-lib ErrorResponse).
 //       fieldErrors is only filled for validation errors; null fields are left out of the JSON.
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ErrorResponse(
-    String errorCode,
-    String errorDescription,
-    LocalDateTime timestamp,
-    List<FieldError> fieldErrors
+        String errorCode,
+        String errorDescription,
+        LocalDateTime timestamp,
+        List<FieldError> fieldErrors
 ) {
 
     public record FieldError(String field, String message) {

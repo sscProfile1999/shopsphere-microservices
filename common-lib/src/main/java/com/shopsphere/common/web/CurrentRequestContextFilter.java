@@ -1,5 +1,6 @@
-package com.shopsphere.common.context;
+package com.shopsphere.common.web;
 
+import com.shopsphere.common.context.CurrentRequestContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -8,10 +9,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.UUID;
 
 // NOTE: Runs before every controller. Copies the identity headers set by the gateway
-//       into the request-scoped CurrentRequestContext (same idea as Razorpay's MerchantContextFilter).
+//       into the request-scoped CurrentRequestContext (Razorpay MerchantContextFilter).
 @RequiredArgsConstructor
 public class CurrentRequestContextFilter extends OncePerRequestFilter {
 
@@ -26,7 +26,7 @@ public class CurrentRequestContextFilter extends OncePerRequestFilter {
 
         String userIdHeader = request.getHeader(USER_ID_HEADER);
         if (userIdHeader != null && !userIdHeader.isBlank()) {
-            currentRequestContext.setUserId(UUID.fromString(userIdHeader));
+            currentRequestContext.setUserId(Long.valueOf(userIdHeader));
         }
 
         String userRoleHeader = request.getHeader(USER_ROLE_HEADER);

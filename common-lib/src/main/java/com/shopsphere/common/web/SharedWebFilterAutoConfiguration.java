@@ -1,9 +1,9 @@
-package com.shopsphere.common.context;
+package com.shopsphere.common.web;
 
+import com.shopsphere.common.context.CurrentRequestContext;
 import jakarta.servlet.Filter;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -12,12 +12,11 @@ import org.springframework.web.context.annotation.RequestScope;
 import org.springframework.web.filter.RequestContextFilter;
 
 // NOTE: Registers the request-scoped context and the two filters, in this order
-//       (same as Razorpay's SharedWebFilterAutoConfiguration):
-//       1. RequestContextFilter   - makes request scope work for every filter after it
+//       (Razorpay SharedWebFilterAutoConfiguration):
+//       1. RequestContextFilter        - makes request scope work for every filter after it
 //       2. CurrentRequestContextFilter - fills the context from the gateway's headers
 @AutoConfiguration
-@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
-public class RequestContextAutoConfiguration {
+public class SharedWebFilterAutoConfiguration {
 
     @Bean
     @RequestScope(proxyMode = ScopedProxyMode.TARGET_CLASS)
@@ -38,7 +37,7 @@ public class RequestContextAutoConfiguration {
     public FilterRegistrationBean<Filter> currentRequestContextFilterRegistration(
             CurrentRequestContext currentRequestContext) {
         FilterRegistrationBean<Filter> registration =
-            new FilterRegistrationBean<>(new CurrentRequestContextFilter(currentRequestContext));
+                new FilterRegistrationBean<>(new CurrentRequestContextFilter(currentRequestContext));
         registration.setOrder(Ordered.HIGHEST_PRECEDENCE + 1);
         registration.addUrlPatterns("/*");
         return registration;

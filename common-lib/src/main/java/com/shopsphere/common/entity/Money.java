@@ -1,10 +1,14 @@
 package com.shopsphere.common.entity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+// NOTE: An amount of money, embedded in entities (Razorpay Money).
+//       Stored in PAISE as a long (1 rupee = 100 paise), INR only - final decision of Dec 2, 2026.
+//       A long in paise never has rounding errors, unlike double.
 @Embeddable
 public record Money(
-    @Column(name = "amount_paise", nullable = false) long paise
+        @Column(name = "amount_paise", nullable = false) long paise
 ) {
 
     public static final Money ZERO = new Money(0);
