@@ -21,20 +21,12 @@ public class JwtService {
     }
 
     public Long getUserIdFromToken(String token) {
-        Claims claims = Jwts.parser()
-            .verifyWith(getSecretKey())
-            .build()
-            .parseSignedClaims(token)
-            .getPayload();
+        Claims claims = Jwts.parser().verifyWith(getSecretKey()).build().parseSignedClaims(token).getPayload();
         return Long.valueOf(claims.getSubject());
     }
 
     public List<String> getUserRoleFromToken(String token) {
-        Claims claims = Jwts.parser()
-            .verifyWith(getSecretKey())
-            .build()
-            .parseSignedClaims(token)
-            .getPayload();
+        Claims claims = Jwts.parser().verifyWith(getSecretKey()).build().parseSignedClaims(token).getPayload();
         return claims.get("roles", List.class);
     }
 }
