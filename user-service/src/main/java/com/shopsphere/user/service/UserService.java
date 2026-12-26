@@ -16,6 +16,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Set;
 
 @Slf4j
@@ -36,6 +37,16 @@ public class UserService implements UserDetailsService {
     public User getUserById(Long userId) {
         return userRepository.findById(userId)
             .orElseThrow(() -> new ResourceNotFoundException("User", userId));
+    }
+
+    public UserDto getUserProfile(Long userId) {
+        return modelMapper.map(getUserById(userId), UserDto.class);
+    }
+
+    public List<UserDto> getAllUsers() {
+        return userRepository.findAll().stream()
+            .map(user -> modelMapper.map(user, UserDto.class))
+            .toList();
     }
 
     public UserDto signUp(SignUpDto signUpDto) {
