@@ -1,6 +1,7 @@
 package com.shopsphere.user.service;
 
 import com.shopsphere.common.exception.DuplicateResourceException;
+import com.shopsphere.common.exception.ResourceNotFoundException;
 import com.shopsphere.user.dto.SignUpDto;
 import com.shopsphere.user.dto.UserDto;
 import com.shopsphere.user.entities.User;
@@ -9,9 +10,6 @@ import com.shopsphere.user.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
-import org.springframework.context.annotation.Bean;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -35,24 +33,23 @@ public class UserService implements UserDetailsService {
             .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 
-    public UserDto signUp(SignUpDto signUpDto) {
-
-        if(userRepository.findByEmail(signUpDto.getEmail()).isPresent()) {
-            throw new DuplicateResourceException("DUPLICATE_EMAIL","An account with this email already exists");
-        }
-
-        User user=modelMapper.map(signUpDto, User.class);
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRoles(Set.of(Role.CUSTOMER));
-
-        User savedUser=userRepository.save(user);
-        log.info("User saved with id {}",savedUser.getId());
-
-        return modelMapper.map(savedUser, UserDto.class);
+    public User getUserById(Long userId) {
+        return userRepository.findById(userId)
+            .orElseThrow(() -> new ResourceNotFoundException("User", userId));
     }
 
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
-        return configuration.getAuthenticationManager();
+    public UserDto signUp(SignUpDto signUpDto) {
+        if (userRepository.findByEmail(signUpDto.getEmail()).isPresent()) {
+            throw new DuplicateResourceException("DUPLICATE_EMAIL", "An account with this email already exists");
+        }
+
+        User user = modelMapper.map(signUpDto, User.class);
+        user.setPassword(passwordEncoder.encode(signUpDto.getPassword()));
+        user.setRoles(Set.of(Role.CUSTOMER));
+
+        User savedUser = userRepository.save(user);
+        log.info("New user signed up with id {}", savedUser.getId());
+
+        return modelMapper.map(savedUser, UserDto.class);
     }
 }
