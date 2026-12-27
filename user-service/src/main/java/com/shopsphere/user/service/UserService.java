@@ -63,4 +63,18 @@ public class UserService implements UserDetailsService {
 
         return modelMapper.map(savedUser, UserDto.class);
     }
+
+    public User findOrCreateOAuth2User(String email, String name) {
+        return userRepository.findByEmail(email)
+            .orElseGet(() -> {
+                User newUser = User.builder()
+                    .email(email)
+                    .name(name)
+                    .roles(Set.of(Role.CUSTOMER))
+                    .build();
+                User savedUser = userRepository.save(newUser);
+                log.info("New user signed up through OAuth2 with id {}", savedUser.getId());
+                return savedUser;
+            });
+    }
 }
