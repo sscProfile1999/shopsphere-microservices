@@ -13,9 +13,6 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
-// NOTE: Parent class for entities that need audit columns (Razorpay BaseEntity, course 4 auditing).
-//       AuditingEntityListener fills the four fields automatically on insert and update.
-//       Column names come from Spring's naming strategy: createdAt -> created_at, etc.
 @MappedSuperclass
 @Getter
 @Setter
