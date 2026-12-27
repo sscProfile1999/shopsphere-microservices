@@ -13,6 +13,9 @@ import java.util.List;
 @Service
 public class JwtService {
 
+    private static final String TOKEN_TYPE_CLAIM = "type";
+    private static final String ACCESS_TOKEN = "access";
+
     @Value("${jwt.secretKey}")
     private String jwtSecretKey;
 
@@ -21,12 +24,19 @@ public class JwtService {
     }
 
     public Long getUserIdFromToken(String token) {
-        Claims claims = Jwts.parser().verifyWith(getSecretKey()).build().parseSignedClaims(token).getPayload();
-        return Long.valueOf(claims.getSubject());
+        return Long.valueOf(getAccessTokenClaims(token).getSubject());
     }
 
     public List<String> getUserRoleFromToken(String token) {
-        Claims claims = Jwts.parser().verifyWith(getSecretKey()).build().parseSignedClaims(token).getPayload();
-        return claims.get("roles", List.class);
+        return getAccessTokenClaims(token).get("roles", List.class);
+    }
+
+    private Claims getAccessTokenClaims(String token) {
+        return Jwts.parser()
+            .verifyWith(getSecretKey())
+            .require(TOKEN_TYPE_CLAIM, ACCESS_TOKEN)
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
     }
 }
