@@ -16,6 +16,10 @@ import java.util.UUID;
 @Service
 public class JwtService {
 
+    private static final String TOKEN_TYPE_CLAIM = "type";
+    private static final String ACCESS_TOKEN = "access";
+    private static final String REFRESH_TOKEN = "refresh";
+
     @Value("${jwt.secretKey}")
     private String jwtSecretKey;
 
@@ -26,6 +30,7 @@ public class JwtService {
     public String generateAccessToken(User user) {
         return Jwts.builder()
             .subject(user.getId().toString())
+            .claim(TOKEN_TYPE_CLAIM, ACCESS_TOKEN)
             .claim("email", user.getEmail())
             .claim("roles", user.getRoles().stream().map(Role::name).toList())
             .issuedAt(new Date())
@@ -38,15 +43,25 @@ public class JwtService {
         return Jwts.builder()
             .id(UUID.randomUUID().toString())
             .subject(user.getId().toString())
+            .claim(TOKEN_TYPE_CLAIM, REFRESH_TOKEN)
             .issuedAt(new Date())
             .expiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30 * 6))
             .signWith(getSecretKey())
             .compact();
     }
 
-    public Long getUserIdFromToken(String token) {
+    public Long getUserIdFromAccessToken(String token) {
+        return getUserIdFromToken(token, ACCESS_TOKEN);
+    }
+
+    public Long getUserIdFromRefreshToken(String token) {
+        return getUserIdFromToken(token, REFRESH_TOKEN);
+    }
+
+    private Long getUserIdFromToken(String token, String requiredType) {
         Claims claims = Jwts.parser()
             .verifyWith(getSecretKey())
+            .require(TOKEN_TYPE_CLAIM, requiredType)
             .build()
             .parseSignedClaims(token)
             .getPayload();

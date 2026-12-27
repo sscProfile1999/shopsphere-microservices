@@ -31,7 +31,7 @@ public class AuthService {
     }
 
     public LoginResponseDto refreshToken(String refreshToken) {
-        Long userId = jwtService.getUserIdFromToken(refreshToken);
+        Long userId = jwtService.getUserIdFromRefreshToken(refreshToken);
         sessionService.validateSession(refreshToken);
 
         User user = userService.getUserById(userId);
